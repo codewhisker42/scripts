@@ -3,13 +3,13 @@
 date=$(date '+%Y-%m-%d')
 root_domain="loulax.fr"
 
-if [ -f /root/.loulax.fr_api.ini ]; then
+if [ -f /root/.${root_domain}.tld_api.ini ]; then
     echo "[+] Sourcing api key..."
-    source "/root/.loulax.fr.ini"
+    source "/root/.${root_domain}.tld.ini"
 fi
 
 if [ -f /root/acme.sh/acme.sh ]; then
-    bash /root/acme.sh/acme.sh --issue --dns dns_cf -d "loulax.fr" -d "*.loulax.fr" --force --debug
+    bash /root/acme.sh/acme.sh --issue --dns dns_cf -d "${root_domain}.tld" -d "*.${root_domain}.tld" --force --debug
 fi
 
 if [ -f /root/.acme.sh/${root_domain}_ecc/fullchain.cer ]; then

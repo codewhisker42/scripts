@@ -2,7 +2,7 @@
 
 #############################################################
                                                             #
-@author : Loulax                                            #
+@author : codewhisker42                                     #
 @version : 1.0                                              #
 @date : 10-03-2022                                          #
 @description : Script de listing des membres d'un groupe    #
@@ -14,7 +14,7 @@
 $logpath = "E:\log\"
 $date = get-date -format "dd/MM/yyyy H:m:ss"
 $groupname = read-host "Renseigner le nom du groupe "
-$exportfile = "C:\Users\Administrateur\Documents\scripts\script_rendu\Bouttier_Louis_Export_Script_02_042022.txt"
+$exportfile = "C:\Users\Administrateur\Documents\scripts\script_rendu\Loulax_Export_Script_02_042022.txt"
 
 #Check if group exist
 if (Get-ADGroup -Filter{SamAccountName -eq $groupname}){

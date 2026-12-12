@@ -28,7 +28,7 @@ echo """
 #########################################
 #                                       #
 #   deployment of iptables firewall     #
-#   author : loulax                     #
+#   author : codewhisker42              #
 #   version : 1.0                       #
 #                                       #
 #########################################

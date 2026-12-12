@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# Définition des couleurs
 darkred='\e[0;31m'
 darkgreen='\e[0;32m'
 lightgreen='\e[1;32m'
@@ -16,7 +15,6 @@ function checkRoot(){
     fi
 }
 
-# Fonction d'aide
 function getHelped() {
     echo -e "${orange}You didn't provide enough parameters${color_off}"
 
@@ -30,7 +28,6 @@ function getHelped() {
     "
 }
 
-# Vérifie si Docker est actif
 function getDockerStatus {
     if systemctl is-active --quiet docker; then
         echo "running"
@@ -39,10 +36,8 @@ function getDockerStatus {
     fi
 }
 
-# Détecte l'OS
 os=$(awk -F= '/^ID=/{print $2}' /etc/os-release | tr -d '"')
 
-# Installe Docker
 function installDocker {
     if ! command -v docker &>/dev/null; then
         echo -e "${lightblue} [+] Installing Docker for ${os} ${color_off}"
@@ -99,7 +94,6 @@ function deployVault {
     fi
 }
 
-# Supprime un conteneur
 function removeContainer {
     if [[ $(getDockerStatus) == "running" ]]; then
         read -rp "Give me the container name: " container    
@@ -116,7 +110,6 @@ function removeContainer {
     fi
 }
 
-# Supprime Docker proprement
 function removeDocker {
     if command -v docker &>/dev/null && [[ $(getDockerStatus) == "running" ]]; then
         echo -e "${lightblue} [+] Removing Docker... ${color_off}"
@@ -157,7 +150,6 @@ function updateVault {
 
 checkRoot
 
-# Gestion des arguments
 case $1 in 
     "-i" ) installDocker ;;
     "-b" ) deployVault ;;

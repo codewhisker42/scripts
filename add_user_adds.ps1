@@ -2,7 +2,7 @@
 
 #############################################################
                                                             #
-@author : Loulax                                            #
+@author : codewhisker42                                     #
 @version : 1.0                                              #
 @date : 10-03-2022                                          #
 @description : Script de creation utilisateur dans un AD    #

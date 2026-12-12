@@ -2,7 +2,7 @@
 
 #############################################################
                                                             #
-@author : Louis Arnau Bouttier                              #
+@author : codewhisker42                                     #
 @version : 1.0                                              #
 @date : 10-03-2022                                          #
 @description : Script de listing des groupes d'un membre    #
